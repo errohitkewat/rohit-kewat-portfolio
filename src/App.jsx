@@ -15,13 +15,15 @@ import freelancerLogo from "./assets/logos/freelancer.png";
 import tfpLogo from "./assets/logos/tfp.png";
 import lionLogo from "./assets/logos/sheryians-lion.png";
 import aksLogo from "./assets/logos/aks.png";
-import planoraImg from "./assets/projects/productivity-app-image.png";
 
 const D = 0.04;
 const projects = [
-  ...projectsData.filter((p) => p.slug !== "skymart").map((p) => ({ title: p.title, dates: p.year, description: p.description, tags: p.technologies.slice(0, 4), image: p.imageUrl, href: p.live })),
-  ...[[resume.projects[1], planoraImg]].map(([p, image]) => ({
-    title: p.name, dates: "2026", description: p.description, tags: p.stack.split(",").map((s) => s.trim()), image, href: p.link,
+  ...projectsData.filter((p) => p.slug !== "skymart").map((p) => ({
+    title: p.title, dates: p.year, category: p.category, status: p.status, role: p.role, timeline: p.timeline,
+    description: p.description, tags: p.technologies, href: p.live,
+  })),
+  ...[resume.projects[1]].map((p) => ({
+    title: p.name, dates: "2026", description: p.description, tags: p.stack.split(",").map((s) => s.trim()), href: p.link,
   })),
 ];
 const expLogos = [
@@ -96,7 +98,7 @@ export default function App() {
                 </BlurFade>
               </div>
               <BlurFade delay={D} className="order-1 md:order-2">
-                <img src={avatar} alt={resume.name} className="aspect-square size-24 rounded-full border bg-muted object-cover object-center shadow-lg ring-4 ring-muted md:size-32" />
+                <img src={avatar} alt={resume.name} width={128} height={128} className="aspect-square size-24 flex-none rounded-full border bg-muted object-cover object-top shadow-lg ring-4 ring-muted md:size-32" />
               </BlurFade>
             </section>
 
@@ -189,22 +191,29 @@ export default function App() {
                       Real products I've designed, built and deployed — from startup sites to dashboards.
                     </p>
                   </div>
-                  <div className="mx-auto grid max-w-[800px] grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="flex w-full flex-col gap-3">
                     {projects.map((p, i) => (
                       <BlurFade key={p.title} delay={D * 12 + i * 0.05}>
                         <a href={p.href} target="_blank" rel="noopener noreferrer"
-                          className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-border transition-all duration-200 hover:ring-2 hover:ring-muted">
-                          <img src={p.image} alt={p.title} className="h-48 w-full object-cover" />
-                          <div className="flex flex-1 flex-col gap-2 px-2 py-4">
-                            <div className="flex items-center justify-between px-2">
-                              <h3 className="font-semibold">{p.title}</h3>
-                              <ArrowUpRight className="size-4 text-muted-foreground opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+                          className="group flex w-full cursor-pointer flex-col gap-3 rounded-xl border border-border p-5 transition-all duration-200 hover:ring-2 hover:ring-muted">
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="flex min-w-0 flex-col gap-1">
+                              <h3 className="text-lg font-semibold leading-tight">{p.title}</h3>
+                              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+                                <time className="font-sans">{p.dates}</time>
+                                {[p.category, p.role, p.timeline].filter(Boolean).map((m) => (
+                                  <span key={m} className="flex items-center gap-2"><span aria-hidden="true">·</span>{m}</span>
+                                ))}
+                              </div>
                             </div>
-                            <time className="px-2 font-sans text-xs">{p.dates}</time>
-                            <p className="px-2 text-pretty text-xs text-muted-foreground">{p.description}</p>
-                            <div className="mt-auto flex flex-wrap gap-1 px-2 pt-2">
-                              {p.tags.map((t) => <span key={t} className="rounded-md border bg-muted px-2 py-0.5 text-[10px] font-medium">{t}</span>)}
+                            <div className="flex flex-none items-center gap-2">
+                              {p.status && <span className="rounded-md border bg-muted px-2 py-0.5 text-[10px] font-medium">{p.status}</span>}
+                              <ArrowUpRight className="size-4 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                             </div>
+                          </div>
+                          <p className="text-pretty text-sm text-muted-foreground">{p.description}</p>
+                          <div className="flex flex-wrap gap-1 pt-1">
+                            {p.tags.map((t) => <span key={t} className="rounded-md border bg-muted px-2 py-0.5 text-[10px] font-medium">{t}</span>)}
                           </div>
                         </a>
                       </BlurFade>

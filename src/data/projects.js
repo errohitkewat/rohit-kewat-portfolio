@@ -1,7 +1,4 @@
 
-import skymartImage from "../assets/projects/skymart-image.png";
-import titanAestheticsImage from "../assets/projects/gym-aesthetic.png"
-import yogalinImage from "../assets/projects/yogalin-image.png";
 
 const projects = [
   {
@@ -12,7 +9,6 @@ const projects = [
     role: "Full Development",
     timeline: "4 Weeks",
     status: "Live",
-    imageUrl: titanAestheticsImage,
   
     description:
       "A modern multi-page gym website designed for Titan Aesthetics, featuring programs, trainers, membership plans and a complete inquiry experience.",
@@ -64,7 +60,6 @@ const projects = [
     role: "Full Development",
     timeline: "3 Weeks",
     status: "Live",
-    imageUrl: yogalinImage,
   
     description:
       "A modern and calming yoga studio website designed to help visitors explore classes, programs, journal content and book sessions with ease.",
@@ -115,7 +110,6 @@ const projects = [
     role: "Frontend Development",
     timeline: "3 Weeks",
     status: "Live",
-    imageUrl: skymartImage,
 
     description:
       "A modern e-commerce frontend built with React with a focus on product browsing and a clean shopping experience.",
