@@ -3,6 +3,8 @@ import * as T from "@radix-ui/react-tooltip";
 export const TipProvider = ({ children }) => <T.Provider delayDuration={0}>{children}</T.Provider>;
 
 export function Tip({ label, children }) {
+  // tooltips are hover-only: on touch screens a tapped item keeps focus and the tooltip would stay stuck open
+  if (typeof window !== "undefined" && !window.matchMedia("(hover: hover)").matches) return children;
   return (
     <T.Root>
       <T.Trigger asChild>{children}</T.Trigger>
