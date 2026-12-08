@@ -6,12 +6,7 @@ import BlurFade from "./components/BlurFade";
 import FlickeringGrid from "./components/FlickeringGrid";
 import Navbar from "./components/Navbar";
 import { TipProvider } from "./components/Tip";
-import { ReactLight } from "./components/icons/reactLight";
-import { NextjsIconDark } from "./components/icons/nextjsIconDark";
-import { Typescript } from "./components/icons/typescript";
-import { Nodejs } from "./components/icons/nodejs";
-import { Postgresql } from "./components/icons/postgresql";
-import { Docker } from "./components/icons/docker";
+import skillIcons from "./components/skillIcons";
 import resume from "./data/resume";
 import projectsData from "./data/projects";
 import avatar from "./assets/rohit-avatar.jpg";
@@ -23,10 +18,6 @@ import aksLogo from "./assets/logos/aks.png";
 import planoraImg from "./assets/projects/productivity-app-image.png";
 
 const D = 0.04;
-const icons = { React: ReactLight, "Next.js": NextjsIconDark, TypeScript: Typescript, "Node.js": Nodejs, PostgreSQL: Postgresql };
-const skills = [...new Set(resume.skills.flatMap((g) => g.items))].filter((s) => !["VS Code", "Claude Code"].includes(s));
-skills.push("Docker"); icons.Docker = Docker;
-
 const projects = [
   ...projectsData.filter((p) => p.slug !== "skymart").map((p) => ({ title: p.title, dates: p.year, description: p.description, tags: p.technologies.slice(0, 4), image: p.imageUrl, href: p.live })),
   ...[[resume.projects[1], planoraImg]].map(([p, image]) => ({
@@ -36,8 +27,11 @@ const projects = [
 const expLogos = [
   { src: freelancerLogo, white: true },
   { src: tfpLogo, white: true },
-  { src: lionLogo, lion: true },
 ];
+const eduLogos = {
+  sheryians: { src: lionLogo, lion: true },
+  aks: { src: aksLogo, white: true },
+};
 const Logo = ({ src, alt, white, lion }) => (
   <div className={`grid size-8 flex-none place-items-center overflow-hidden rounded-full border p-1 shadow ring-2 ring-border md:size-10 ${white ? "bg-white" : "bg-muted"}`}>
     <img src={src} alt={alt} className={`size-full object-contain ${lion ? "brightness-0 dark:invert" : ""}`} />
@@ -141,34 +135,47 @@ export default function App() {
 
             <section id="education" className="flex flex-col gap-y-6">
               <BlurFade delay={D * 7}><h2 className="text-xl font-bold">Education</h2></BlurFade>
-              {resume.education.map((e) => (
-                <BlurFade key={e.school} delay={D * 8} className="flex items-center justify-between gap-x-3">
-                  <div className="flex items-center gap-x-3">
-                    <Logo src={aksLogo} alt={e.school} white />
-                    <div className="flex flex-col gap-0.5">
+              {resume.education.map((e, i) => (
+                <BlurFade key={e.school} delay={D * (8 + i)} className="flex items-center justify-between gap-x-3">
+                  <div className="flex min-w-0 items-center gap-x-3">
+                    <Logo {...eduLogos[e.logo]} alt={e.school} />
+                    <div className="flex min-w-0 flex-col gap-0.5">
                       <div className="font-semibold leading-none">{e.school}</div>
                       <div className="text-sm text-muted-foreground">{e.degree}</div>
                     </div>
                   </div>
-                  <div className="text-xs tabular-nums text-muted-foreground">{e.period}</div>
+                  <div className="flex-none text-right text-xs tabular-nums text-muted-foreground">{e.period}</div>
                 </BlurFade>
               ))}
             </section>
 
-            <section id="skills" className="flex flex-col gap-y-4">
-              <BlurFade delay={D * 9}><h2 className="text-xl font-bold">Skills</h2></BlurFade>
-              <div className="flex flex-wrap gap-2">
-                {skills.map((s, i) => {
-                  const I = icons[s];
-                  return (
-                    <BlurFade key={s} delay={D * 10 + i * 0.05}>
-                      <div className="flex h-8 w-fit items-center gap-2 rounded-xl border border-border bg-background px-4 ring-2 ring-border/20">
-                        {I && <I className="size-4 overflow-hidden rounded object-contain" />}
-                        <span className="text-sm font-medium">{s}</span>
+            <section id="skills" className="flex flex-col gap-y-5">
+              <BlurFade delay={D * 10}><h2 className="text-xl font-bold">Skills</h2></BlurFade>
+              <div className="flex flex-col gap-y-5">
+                {resume.skills.map((g, gi) => (
+                  <BlurFade key={g.group} delay={D * 11 + gi * 0.05}>
+                    <div className="flex flex-col gap-2">
+                      <h3 className="text-sm font-semibold text-muted-foreground">{g.group}</h3>
+                      <div className="flex flex-wrap gap-2">
+                        {g.items.map((it) => {
+                          const { Icon, color } = skillIcons[it.name] ?? {};
+                          const chip = (
+                            <>
+                              {Icon && <Icon className="size-4 flex-none text-foreground" style={color ? { color } : undefined} aria-hidden="true" />}
+                              <span className="text-sm font-medium">{it.name}</span>
+                            </>
+                          );
+                          const cls = "flex h-8 w-fit items-center gap-2 rounded-xl border border-border bg-background px-3 ring-2 ring-border/20";
+                          return it.url ? (
+                            <a key={it.name} href={it.url} target="_blank" rel="noopener noreferrer" className={`${cls} transition-colors hover:bg-muted`}>{chip}</a>
+                          ) : (
+                            <div key={it.name} className={cls}>{chip}</div>
+                          );
+                        })}
                       </div>
-                    </BlurFade>
-                  );
-                })}
+                    </div>
+                  </BlurFade>
+                ))}
               </div>
             </section>
 

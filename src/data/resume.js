@@ -28,14 +28,6 @@ const resume = {
         "Built responsive web interfaces with modern technologies, focusing on UI quality and performance.",
       ],
     },
-    {
-      period: "May 2026 — Present",
-      role: "Full Stack Development with Gen AI · Cohort 3.0 (Online)",
-      company: "Sheryians Coding School",
-      points: [
-        "Learning full-stack development with Gen AI end to end in Sheryians Coding School's online Cohort 3.0, and shipping real projects with modern web technologies.",
-      ],
-    },
   ],
 
   projects: [
@@ -64,34 +56,67 @@ const resume = {
 
   skills: [
     {
-      group: "FRONTEND",
+      group: "Frontend",
       items: [
-        "React",
-        "Next.js",
-        "TypeScript",
-        "JavaScript",
-        "Redux",
-        "HTML5",
-        "CSS3",
-        "Tailwind CSS",
-        "GSAP",
+        { name: "HTML5", url: "https://developer.mozilla.org/en-US/docs/Web/HTML" },
+        { name: "CSS3", url: "https://developer.mozilla.org/en-US/docs/Web/CSS" },
+        { name: "JavaScript", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" },
+        { name: "TypeScript", url: "https://www.typescriptlang.org/" },
+        { name: "React", url: "https://react.dev/" },
+        { name: "Next.js", url: "https://nextjs.org/" },
+        { name: "Tailwind CSS", url: "https://tailwindcss.com/" },
+        { name: "UI Component Libraries", url: "https://ui.shadcn.com/" },
       ],
     },
     {
-      group: "BACKEND",
-      items: ["Node.js", "MongoDB", "PostgreSQL", "REST APIs"],
+      group: "Backend",
+      items: [{ name: "Node.js" }, { name: "Express.js" }],
     },
     {
-      group: "TOOLS",
-      items: ["Git", "GitHub", "Postman", "VS Code", "Claude Code", "Vite", "Vercel", "Figma"],
+      group: "Database & Optimization",
+      items: [{ name: "MongoDB" }, { name: "Redis" }, { name: "Indexing" }, { name: "Aggregation Pipeline" }],
+    },
+    {
+      group: "DevOps & Deployment",
+      items: [{ name: "Docker" }, { name: "CI/CD" }, { name: "GitHub Actions" }],
+    },
+    {
+      group: "Version Control",
+      items: [{ name: "Git" }, { name: "GitHub" }],
+    },
+    {
+      group: "API Testing",
+      items: [{ name: "Postman" }],
+    },
+    {
+      group: "System Design Fundamentals",
+      items: [
+        { name: "Client-Server Architecture" },
+        { name: "Load Balancing" },
+        { name: "Rate Limiting" },
+        { name: "Horizontal Scaling" },
+        { name: "Message Queues" },
+        { name: "CDN" },
+      ],
+    },
+    {
+      group: "AI Development",
+      items: [{ name: "Claude" }, { name: "OpenAI Codex" }, { name: "Open Code" }],
     },
   ],
 
   education: [
     {
+      period: "May 2026 — Present",
+      degree: "Full Stack Development with Gen AI · Cohort 3.0 (Online)",
+      school: "Sheryians Coding School",
+      logo: "sheryians",
+    },
+    {
       period: "2022 — 2026",
       degree: "B.Tech, Computer Science & Engineering",
       school: "AKS University",
+      logo: "aks",
     },
   ],
 };
