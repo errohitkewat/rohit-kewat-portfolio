@@ -93,7 +93,7 @@ export default function App() {
                 </BlurFade>
                 <BlurFade delay={D}>
                   <p className="max-w-[600px] text-muted-foreground md:text-lg lg:text-xl">
-                    {resume.title} building clean, fast websites and web apps — from idea to live URL.
+                    {resume.title}
                   </p>
                 </BlurFade>
               </div>

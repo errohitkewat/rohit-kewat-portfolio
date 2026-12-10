@@ -1,6 +1,6 @@
 const resume = {
   name: "Rohit Kewat",
-  title: "Full Stack Developer",
+  title: "Full Stack Developer || Freelancer ",
   location: "India",
   email: "rohitkewat.er@email.com",
   github: "github.com/errohitkewat",
@@ -8,8 +8,13 @@ const resume = {
   linkedin: "https://www.linkedin.com/in/rohit-kewat",
   linkedinUrl: "https://www.linkedin.com/in/rohit-kewat-90b276347/",
 
-  summary:
-    "Full-stack developer who believes the best way to learn is to ship. I've taken multiple products from idea to live URL — a startup website, a productivity dashboard and an e-commerce frontend — handling everything from interface design to deployment. I care about clean code, honest UX and the small details that make software feel effortless.",
+  summary: `I'm Rohit — a developer who enjoys turning ideas into things people can actually use.
+
+I like figuring out how things work, experimenting with new technologies, and building digital experiences that feel simple, thoughtful, and useful.
+
+Most of my time goes into writing code, refining interfaces, and exploring what I can build next. I believe good development isn't just about making things work; it's about making them work well.
+
+Always curious, always building, and never quite done learning.`,
 
   experience: [
     {
